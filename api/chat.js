@@ -3,6 +3,7 @@ const PROFILE = `Keshav Dev Singh: B.Tech Computer Science student at Jaypee Uni
 Skills: Python, C, SQL, JavaScript, TypeScript; React, Next.js, HTML/CSS, REST APIs, webhooks; prompt engineering, LLM API integration, n8n, Make, Google Gemini; PostgreSQL, Supabase, SQLite, Flask; NumPy, Pandas, Matplotlib, Scikit-learn, MediaPipe, OpenCV; Nmap, SQLmap, Burp Suite, Wireshark.
 Projects: LeadFlow v2 (lead capture, enrichment, scoring, routing, realtime dashboard; Next.js, Supabase, n8n, Vercel). AI Email and Workflow Automation System (client-ready demo: intent classification, draft replies, human review). Student Monitoring and Attention Detection (MediaPipe, OpenCV, 48-hour hackathon).
 Other: Cybersecurity Essentials and Ethical Hacking certificate (Internshala, 2025). Code Srijan hackathon, team of four. School Captain, Kendriya Vidyalaya, 2023-2024.
+Currently learning: Pydantic, RAG, LangChain, FastAPI, MongoDB, SQLite, MySQL and machine learning concepts.
 Email: Keshavdevsingh7@gmail.com`;
 
 export default async function handler(req, res) {
