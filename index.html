@@ -44,7 +44,7 @@ body{overflow-x:clip}
 #clam p{position:absolute;left:0;right:0;bottom:6px;margin:0;color:#5a4520;font-size:.9rem}
 #shell,body.deep #shell{position:absolute;left:calc(50% - 85px);bottom:30px;width:170px;padding:0;border:0;background:none;box-shadow:none;transform:none;perspective:600px;filter:saturate(.7) brightness(.92)}
 #shell::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-8px;height:22px;border-radius:50%;background:rgba(70,45,10,.45);filter:blur(6px)}
-#shell::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-6px;height:18px;border-radius:50% 50% 30% 30%;background:#e8cf8e}
+#shell::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-6px;height:18px;border-radius:50% 50% 30% 30%;background:#cdb383}
 #shell span{display:block;position:relative}
 #shell svg{display:block;width:100%}
 #shell .lid{z-index:1;transform-origin:50% 100%;transition:transform .8s}
@@ -149,7 +149,7 @@ main{padding:0 10px}
 <p><a href="https://github.com/Dev200607" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/keshav-dev-singh-5066aa315" target="_blank" rel="noopener">LinkedIn</a> · <a href="Keshav_Automation.pdf" target="_blank" rel="noopener">Résumé</a></p>
 </section>
 <div id="clam">
-<svg id="sand" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#e8cf8e" d="M0 45Q120 15 260 38T520 32T780 42T1000 28V110H0Z"/><g fill="#c9ad6c"><circle cx="90" cy="70" r="4"/><circle cx="310" cy="85" r="3"/><circle cx="700" cy="68" r="5"/><circle cx="905" cy="88" r="3"/></g></svg>
+<svg id="sand" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdb383" stop-opacity="0"/><stop offset=".65" stop-color="#cdb383"/></linearGradient></defs><path fill="url(#sg)" d="M0 45Q120 15 260 38T520 32T780 42T1000 28V110H0Z"/><g fill="#c9ad6c"><circle cx="90" cy="70" r="4"/><circle cx="310" cy="85" r="3"/><circle cx="700" cy="68" r="5"/><circle cx="905" cy="88" r="3"/></g></svg>
 <p>Tap the shell to see what I’m learning</p>
 <button id="shell" aria-expanded="false" aria-label="Open the seashell"><span class="lid"><svg viewBox="0 0 300 115" aria-hidden="true"><g stroke="#a8456a" stroke-width="4" stroke-linejoin="round"><g><path fill="#ff9fb8" d="M10 100 Q8 70 35 58 Q35 28 72 30 Q85 5 115 14 Q132 -4 150 6 Q168 -4 185 14 Q215 5 228 30 Q265 28 265 58 Q292 70 290 100 Q220 118 150 112 Q80 118 10 100Z"/><path d="M150 108 L30 62"/><path d="M150 108 L62 28"/><path d="M150 108 L105 12"/><path d="M150 108 L150 6"/><path d="M150 108 L195 12"/><path d="M150 108 L238 28"/><path d="M150 108 L270 62"/></g></g></svg></span><span class="bowl"><svg viewBox="0 0 300 115" aria-hidden="true"><g stroke="#a8456a" stroke-width="4" stroke-linejoin="round"><g transform="translate(0 115) scale(1 -1)"><path fill="#ff9fb8" d="M10 100 Q8 70 35 58 Q35 28 72 30 Q85 5 115 14 Q132 -4 150 6 Q168 -4 185 14 Q215 5 228 30 Q265 28 265 58 Q292 70 290 100 Q220 118 150 112 Q80 118 10 100Z"/><path d="M150 108 L30 62"/><path d="M150 108 L62 28"/><path d="M150 108 L105 12"/><path d="M150 108 L150 6"/><path d="M150 108 L195 12"/><path d="M150 108 L238 28"/><path d="M150 108 L270 62"/></g></g></svg></span></button>
 <div id="pearls" role="status"><p><b>What I’m learning right now</b><br>Pydantic, RAG, LangChain and FastAPI; backends with MongoDB, SQLite and MySQL; and machine learning concepts.</p></div>
@@ -425,20 +425,75 @@ const tourL = new T.DirectionalLight(0xffffff,.6); tourL.position.set(2,3,4);
 tourS.add(new T.HemisphereLight(0xffffff,0x336688,.9), tourL);
 const t3 = turtle(tourS);
 
-// Seabed and coral shell cottage
-add(sea, new T.BoxGeometry(60,1,30), 0xe8cf8e, 0, -3.7, -5);
-const home = new T.Group(); home.position.set(0,-2.2,-1); sea.add(home);
-add(home,tube,0xff8f8f,0,0,0,1.2,2,1.2);
-add(home,cone,0x8e5bd9,0,1.7,0,1.6,1.5,1.6);
-add(home,ball,0xfff1c9,0,2.6,0,.25);
-add(home,new T.BoxGeometry(.6,1,.1),0x7a4a2a,0,-.5,1.2);
-[-.65,.65].forEach(x => { add(home,ball,0xfff1c9,x,.35,1.02,.3,.3,.1); add(home,ball,0x5fd0ff,x,.35,1.11,.2,.2,.08); });
-
-const weeds = [];
-for (let i=0;i<22;i++) {
-  const x = (i%2?1:-1)*(1.8+Math.random()*5), h = 1+Math.random()*2;
-  weeds.push(add(sea,cone,i%3?0x2fa866:0xff6f61,x,-3.2+h/2,-Math.random()*6,.18,h,.18));
+// Coral reef: rippled sand, rocks, branching and brain corals, kelp, anemones, starfish
+function reefData() {
+  let seed = 7;
+  const rnd = (a=0,b=1) => a + (b-a)*((seed = seed*16807 % 2147483647) / 2147483647);
+  const parts = [], shared = {};
+  const part = (c, base) => {
+    if (base) { const p = {c, base, pos: [], idx: [], sway: true}; parts.push(p); return p; }
+    if (!shared[c]) parts.push(shared[c] = {c, base: [0,0,0], pos: [], idx: []});
+    return shared[c];
+  };
+  const grid = (p,U,V,f) => {
+    const n = p.pos.length/3;
+    for (let i=0;i<=U;i++) for (let j=0;j<=V;j++) p.pos.push(...f(i/U,j/V));
+    for (let i=0;i<U;i++) for (let j=0;j<V;j++) { const q = n+i*(V+1)+j, w = q+V+1; p.idx.push(q,w,q+1, w,w+1,q+1); }
+  };
+  const TAU = Math.PI*2, floor = (x,z) => -3.3 + .09*Math.sin(x*2.3+Math.sin(z*.9)*2) + .22*Math.sin(x*.5)*Math.cos(z*.6);
+  grid(part(0xcdb383),150,60,(u,v) => { const x = -30+60*u, z = 10-30*v; return [x, floor(x,z), z]; });
+  const blob = (c,x,y,z,sx,sy,sz,rough,freq=3) => { const o = rnd(0,9); grid(part(c),28,18,(u,v) => {
+    const a = u*TAU, b = v*Math.PI, d = [Math.sin(b)*Math.cos(a), Math.cos(b), Math.sin(b)*Math.sin(a)];
+    const k = 1 + rough*Math.sin(d[0]*freq+o+2*Math.sin(d[1]*freq))*Math.sin(d[2]*freq+d[1]*freq+o);
+    return [x+d[0]*sx*k, y+d[1]*sy*k, z+d[2]*sz*k]; }); };
+  const limb = (p,a,b,r0,r1) => {
+    const d = b.map((v,i) => v-a[i]), L = Math.hypot(...d), n = d.map(v => v/L);
+    let s = [n[2],0,-n[0]]; const m = Math.hypot(...s) || 1; s = m < 1e-4 ? [1,0,0] : s.map(v => v/m);
+    const t = [n[1]*s[2]-n[2]*s[1], n[2]*s[0]-n[0]*s[2], n[0]*s[1]-n[1]*s[0]];
+    grid(p,7,1,(u,v) => { const r = r0+(r1-r0)*v; return a.map((q,i) => q + d[i]*v + r*(Math.cos(u*TAU)*s[i] + Math.sin(u*TAU)*t[i])); });
+  };
+  const branch = (c,a,dir,len,r,depth) => {
+    const b = a.map((v,i) => v+dir[i]*len);
+    limb(part(c),a,b,r,r*.7);
+    if (!depth) return blob(c,...b,r*.85,r*.85,r*.85,0);
+    for (const side of [-1,1]) {
+      const d = [dir[0]+side*rnd(.35,.8), dir[1]+rnd(0,.25), dir[2]+rnd(-.4,.4)], m = Math.hypot(...d);
+      branch(c,b,d.map(v => v/m),len*rnd(.7,.85),r*.7,depth-1);
+    }
+  };
+  // rocks, mostly to the sides so the shell stays clear
+  [[-6.5,-2,1.5],[-4.2,-3.5,1],[-2.6,-1,.55],[3,-2.5,.9],[5.6,-1.5,1.4],[8,-4,1.8],[-9,-4,2],[.6,-7,1.3]].forEach(([x,z,s]) => {
+    blob(0x6f6a60,x,floor(x,z)+s*.2,z,s,s*.62,s*.8,.24);
+    blob(0x827a6c,x+s*.8,floor(x,z),z+.5,s*.45,s*.3,s*.4,.2);
+  });
+  [[0xd9605a,-5.6,-1.2,.75],[0xe58f4a,-3.2,-2.8,.6],[0x9d5d96,4.2,-2,.8],[0xd9605a,6.8,-.8,.55],[0xe58f4a,2.4,-4.5,.7],[0x9d5d96,-7.8,-2.5,.7]]
+    .forEach(([c,x,z,len]) => { for (let k=-1;k<=1;k++) branch(c,[x+k*.22,floor(x,z),z],[k*.4,.95,0],len,.13,3); });
+  [[0xb9a052,-2.2,.3,.55],[0xa9774f,3.4,-.2,.65],[0xb9a052,7.6,-2,.8]].forEach(([c,x,z,s]) => blob(c,x,floor(x,z)+s*.3,z,s,s*.7,s,.07,14));
+  [[0xd9789c,-4.4,.6],[0x5fb3a6,5,.9],[0xd9789c,1.9,-2]].forEach(([c,x,z]) => {
+    const y = floor(x,z), p = part(c,[x,y,z]);
+    for (let i=0;i<34;i++) { const a = rnd(0,TAU), o = rnd(0,.3), mid = [Math.cos(a)*o*1.6, rnd(.25,.45), Math.sin(a)*o*1.6];
+      limb(p,[Math.cos(a)*o,0,Math.sin(a)*o],mid,.055,.04); limb(p,mid,[mid[0]*1.5,mid[1]+rnd(.1,.3),mid[2]*1.5],.04,.015); }
+  });
+  for (let i=0;i<34;i++) {
+    const side = i%2 ? 1 : -1, x = side*rnd(3.2,9.5), z = rnd(-6,-1.5), h = rnd(1.2,3.4), ph = rnd(0,TAU);
+    const p = part([0x3f6b35,0x5c8a3c,0x7a8f38][i%3],[x,floor(x,z),z]);
+    grid(p,2,20,(u,v) => { const w = .17*Math.sin(Math.PI*Math.min(.95,v*.85+.1));
+      return [Math.sin(v*5+ph)*.22*v + (u-.5)*2*w, v*h, Math.cos(v*4+ph)*.15*v + (u===.5 ? .05 : 0)]; });
+  }
+  [[-1.7,1.6],[2.5,1.3],[-6,2]].forEach(([x,z],n) => {
+    const y = floor(x,z)+.08;
+    for (let i=0;i<5;i++) { const a = i*TAU/5+n; limb(part(0xc9553c),[x,y,z],[x+Math.cos(a)*.42,y-.03,z+Math.sin(a)*.42],.12,.025); }
+  });
+  for (let i=0;i<70;i++) { const x = rnd(-9,9), z = rnd(-4,3), s = rnd(.04,.13); blob(i%3?0x9c9078:0xe6d9bd,x,floor(x,z),z,s,s*.6,s,0); }
+  return parts;
 }
+const weeds = [];
+reefData().forEach(d => {
+  const g = new T.BufferGeometry();
+  g.setAttribute('position', new T.Float32BufferAttribute(d.pos,3)); g.setIndex(d.idx); g.computeVertexNormals();
+  const m = add(sea, g, new T.MeshStandardMaterial({color: d.c, roughness: .9, side: T.DoubleSide, flatShading: d.c === 0x6f6a60 || d.c === 0x827a6c}), ...d.base);
+  if (d.sway) weeds.push(m);
+});
 function scales(c1,c2) {
   const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
   const x = cv.getContext('2d'), gr = x.createLinearGradient(0,0,0,128);
@@ -624,7 +679,7 @@ r.setAnimationLoop(ms => {
   }
   jelly.position.set(-2.4, 1.5+Math.sin(t*1.3)*.7, 0);
   fish.forEach(f => { const u = f.userData; f.position.x = (((u.x+t*u.v)%16)+16)%16-8; f.position.y = u.y+Math.sin(t*2+u.x)*.15; });
-  weeds.forEach((w,i) => w.rotation.z = Math.sin(t*1.5+i)*.15);
+  weeds.forEach((w,i) => w.rotation.z = Math.sin(t*1.2+i)*.07);
   if (!still) bubbles.forEach(b => { b.position.y += .012; if (b.position.y > 6) b.position.y = -3; });
   fish.forEach(f => f.userData.tail.rotation.y = Math.sin(t*9+f.userData.x)*.45);
   clouds.forEach((c,i) => c.position.x = ((i*4+t*.35)%20)-10);
