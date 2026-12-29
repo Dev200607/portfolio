@@ -90,6 +90,7 @@ main{padding:0 10px}
 <button data-go="about">About</button>
 <button data-go="projects">Projects</button>
 <button data-go="experience">Experience</button>
+<button id="snd" aria-pressed="false">Sound: off</button>
 </header>
 <main>
 <div class="hero"><div>
@@ -167,13 +168,65 @@ main{padding:0 10px}
     } catch {
       out.textContent = saved[q] ? saved[q] + '\n\n(Saved answer)' : 'Live chat is unavailable right now. Try one of the buttons, or email Keshavdevsingh7@gmail.com.';
     }
-    busy = false;
+    busy = false; window.blub?.();
   }
   const toggle = open => { el('chat').hidden = !open; el('bluby').hidden = open; (open ? el('q') : el('bluby')).focus(); };
   el('bluby').onclick = () => toggle(true);
   el('shut').onclick = () => toggle(false);
   el('chat').querySelectorAll('[data-q]').forEach(b => b.onclick = () => ask(b.dataset.q));
   el('ask').onsubmit = e => { e.preventDefault(); ask(el('q').value.trim()); el('q').value = ''; };
+})();
+</script>
+<script>
+// Sounds are generated here, so there are no audio files. Off until the visitor turns them on.
+(() => {
+  const $ = s => document.querySelector(s), btn = $('#snd');
+  let ac, on = false, filter, hum;
+  function start() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return false;
+    ac = new AC();
+    const buf = ac.createBuffer(1, ac.sampleRate*4, ac.sampleRate), d = buf.getChannelData(0);
+    let last = 0;
+    for (let i=0;i<d.length;i++) { last = (last + .04*(Math.random()*2-1))/1.02; d[i] = last*2.5; }
+    const noise = ac.createBufferSource(); noise.buffer = buf; noise.loop = true;
+    filter = ac.createBiquadFilter(); filter.type = 'lowpass';
+    const swell = ac.createGain(); swell.gain.value = .12;
+    const lfo = ac.createOscillator(), amount = ac.createGain();
+    lfo.frequency.value = .14; amount.gain.value = .06; lfo.connect(amount).connect(swell.gain);
+    noise.connect(filter).connect(swell).connect(ac.destination);
+    const drone = ac.createOscillator(); drone.frequency.value = 90;
+    hum = ac.createGain(); hum.gain.value = 0; drone.connect(hum).connect(ac.destination);
+    noise.start(); lfo.start(); drone.start();
+    return true;
+  }
+  function depth() {
+    if (!ac) return;
+    const d = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight));
+    filter.frequency.setTargetAtTime(1200 - d*1000, ac.currentTime, .3);
+    hum.gain.setTargetAtTime(d*.035, ac.currentTime, .3);
+  }
+  function note(from, to, delay, length, vol) {
+    if (!on) return;
+    const o = ac.createOscillator(), g = ac.createGain(), t = ac.currentTime + delay;
+    o.frequency.setValueAtTime(from, t); o.frequency.exponentialRampToValueAtTime(to, t+length);
+    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t+.02); g.gain.exponentialRampToValueAtTime(.0001, t+length);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t+length);
+  }
+  window.blub = () => { note(180, 520, 0, .16, .18); note(240, 700, .13, .14, .12); };
+  btn.onclick = () => {
+    if (!ac && !start()) { btn.textContent = 'Sound unavailable'; return; }
+    on = !on;
+    on ? ac.resume() : ac.suspend();
+    btn.textContent = 'Sound: ' + (on ? 'on' : 'off'); btn.setAttribute('aria-pressed', on);
+    depth();
+  };
+  addEventListener('scroll', depth, {passive: true});
+  document.addEventListener('visibilitychange', () => { if (ac && on) document.hidden ? ac.suspend() : ac.resume(); });
+  $('#shell').addEventListener('click', () => {
+    if ($('#shell').getAttribute('aria-expanded') !== 'true') [784, 988, 1175, 1568].forEach((f,i) => note(f, f, i*.1, .9, .08));
+  });
+  $('#bluby').addEventListener('click', () => window.blub());
 })();
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -225,7 +278,7 @@ function tint() {
 addEventListener('scroll', tint, {passive: true}); addEventListener('resize', tint); tint();
 document.addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (!b || b.closest('#bluby, #chat')) return;
+  if (!b || b.closest('#bluby, #chat, #snd')) return;
   if (b.id === 'shell') {
     const open = $('#clam').classList.toggle('open');
     b.setAttribute('aria-expanded', open);
