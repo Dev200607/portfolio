@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keshav Dev Singh | AI Automation Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Fredoka,system-ui,sans-serif;color:#10324a;background:#8fdcff;line-height:1.55}
+html{color-scheme:light}
+body.deep{background:#04182d;color:#e3f4ff;color-scheme:dark}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#storm{position:fixed;inset:0;width:100%;height:100%;z-index:20;pointer-events:none}
+header{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px;background:#ffe45c}
+button{font:600 1rem Fredoka,system-ui,sans-serif;border:2px solid #10324a;border-radius:99px;padding:9px 16px;background:#fff;color:#10324a;cursor:pointer;box-shadow:0 3px 0 #10324a}
+button:active{transform:translateY(3px);box-shadow:none}
+button:focus-visible{outline:3px solid #ff5c8a;outline-offset:2px}
+main{max-width:760px;margin:auto;padding:0 16px}
+.hero{min-height:88vh;padding-top:24px;text-align:center}
+.hero div,section{background:rgba(255,255,255,.9);border:3px solid #10324a;border-radius:24px;padding:20px;scroll-margin-top:120px}
+section{margin-bottom:28vh}
+h1{font-size:clamp(2rem,8vw,3.6rem);margin:0;line-height:1.1}
+article{border-top:2px dashed #10324a;padding:12px 0}
+.more{display:none}.more.open{display:block}
+input,textarea{width:100%;font:inherit;padding:10px;margin-bottom:10px;border:2px solid #10324a;border-radius:12px}
+.hero{padding-top:70px}
+.hero div{position:relative;padding-top:56px}
+#guy{position:absolute;top:-58px;right:-12px;width:130px;height:150px;pointer-events:none}
+body.deep header{background:#071427}
+body.deep .hero div,body.deep section{background:rgba(9,26,48,.92);border-color:#35d8ff}
+body.deep article{border-color:#35d8ff}
+body.deep button{background:#12304f;color:#e3f4ff;border-color:#35d8ff;box-shadow:0 3px 0 #35d8ff}
+body.deep button:active{box-shadow:none}
+body.deep input,body.deep textarea{background:#061427;color:#e3f4ff;border-color:#35d8ff}
+body.deep a{color:#7de6ff}
+#scene{filter:saturate(1.08)}
+body{transition:color .5s}
+header,section,.hero div,button{transition:background-color .5s,border-color .5s,color .5s,transform .1s}
+body{overflow-x:clip}
+#clam{position:relative;height:270px;width:100vw;margin-left:calc(50% - 50vw);text-align:center}
+#sand{position:absolute;left:0;bottom:0;width:100%;height:110px}
+#clam p{position:absolute;left:0;right:0;bottom:6px;margin:0;color:#5a4520;font-size:.9rem}
+#shell,body.deep #shell{position:absolute;left:calc(50% - 85px);bottom:30px;width:170px;padding:0;border:0;background:none;box-shadow:none;transform:none;perspective:600px;filter:saturate(.7) brightness(.92)}
+#shell::before{content:"";position:absolute;left:-10%;right:-10%;bottom:-8px;height:22px;border-radius:50%;background:rgba(70,45,10,.45);filter:blur(6px)}
+#shell::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-6px;height:18px;border-radius:50% 50% 30% 30%;background:#e8cf8e}
+#shell span{display:block;position:relative}
+#shell svg{display:block;width:100%}
+#shell .lid{z-index:1;transform-origin:50% 100%;transition:transform .8s}
+#shell .bowl{margin-top:-4px}
+#clam.open .lid{transform:translateY(-52px) rotateX(35deg)}
+#pearls{position:absolute;left:0;right:0;bottom:178px;display:flex;justify-content:center;gap:8px;visibility:hidden;opacity:0;transition:.5s}
+#clam.open #pearls{visibility:visible;opacity:1;transition-delay:.3s}
+#pearls a,body.deep #pearls a{display:grid;place-items:center;width:66px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff,#f4eefc 45%,#bfb2d8);color:#10324a;font-weight:600;font-size:.78rem;text-decoration:none;box-shadow:0 0 14px #dff6ff}
+#pearls a:hover,#pearls a:focus-visible{transform:scale(1.1);outline:3px solid #ff5c8a}
+#bluby,body.deep #bluby{position:fixed;right:8px;bottom:8px;z-index:15;padding:0;border:0;background:none;box-shadow:none;width:130px}
+#bluby canvas{display:block;width:130px;height:130px}
+#bluby span{display:block;background:#fff;color:#10324a;border:2px solid #10324a;border-radius:14px;padding:4px 6px;font-size:.8rem;line-height:1.25}
+#chat{position:fixed;right:10px;bottom:10px;z-index:16;width:min(340px,calc(100vw - 20px));max-height:min(480px,75vh);display:flex;flex-direction:column;gap:8px;padding:12px;background:#fff;color:#10324a;border:3px solid #10324a;border-radius:20px}
+#chat[hidden]{display:none}
+#log{overflow-y:auto;min-height:80px}
+#log p{margin:0 0 8px;padding:8px 10px;border-radius:12px;background:#e4f6ff;white-space:pre-wrap;font-size:.92rem}
+#log p.me{background:#ffe45c;margin-left:30px}
+#chat button{font-size:.82rem;padding:5px 10px}
+#ask{display:flex;gap:6px}#ask input{margin:0;min-width:0}
+#floor{margin-bottom:0}
+section a{overflow-wrap:anywhere}
+.depth{margin:0;font-size:.85rem;font-weight:600;opacity:.7}
+.chips,.flow{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0;list-style:none}
+.flow{justify-content:flex-start}
+.chips li,.flow li{border:2px solid currentColor;border-radius:99px;padding:2px 12px;font-size:.85rem}
+.flow li:not(:last-child)::after{content:" →"}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.grid div{border:2px dashed currentColor;border-radius:14px;padding:10px}
+@media(max-width:600px){
+header{gap:6px;padding:8px}header button{padding:6px 12px;font-size:.9rem}
+#bluby,body.deep #bluby{width:88px}#bluby canvas{width:88px;height:88px}#bluby span{font-size:.65rem}
+#guy{width:104px;height:120px;top:-48px;right:-6px}
+main{padding:0 10px}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="storm" aria-hidden="true"></canvas>
+<header>
+<button data-go="about">About</button>
+<button data-go="projects">Projects</button>
+<button data-go="experience">Experience</button>
+</header>
+<main>
+<div class="hero"><div>
+<canvas id="guy" aria-hidden="true"></canvas>
+<h1>Keshav Dev Singh</h1>
+<p class="depth">0 m · Surface</p>
+<p>I’m a B.Tech Computer Science student who loves finding out how technology works and building with it. I’m drawn to AI and LLMs, Python, automation and full-stack development, and I keep exploring emerging tech.</p>
+<ul class="chips"><li>AI</li><li>LLMs</li><li>Python</li><li>Automation</li><li>Full-stack</li><li>Emerging tech</li></ul>
+<button data-go="projects">See my work</button>
+<button data-go="about">Start the dive ↓</button>
+</div></div>
+
+<section id="about">
+<p class="depth">200 m · Shallow water</p><h2>About me</h2>
+<p>I study Computer Science (B.Tech) at Jaypee University of Engineering and Technology, Guna, Madhya Pradesh. Expected graduation: May 2028.</p>
+<p><b>Coursework:</b> Data Structures, Algorithms &amp; Problem Solving, Python, C, SQL Database Management, UI/UX Design, Life Skills &amp; Professional Ethics</p>
+<h3>Technical skills</h3>
+<div class="grid"><div><b>Languages</b><br>Python, C, SQL, JavaScript, TypeScript</div><div><b>Web</b><br>React, Next.js, HTML/CSS, REST APIs, webhooks</div><div><b>AI and automation</b><br>Prompt engineering (ChatGPT, Claude, Grok), LLM API integration, n8n, Make, Google Gemini, workflow design, structured JSON outputs</div><div><b>Data and backend</b><br>PostgreSQL, Supabase, SQLite, Flask, authentication, Row Level Security</div><div><b>Data science and ML</b><br>NumPy, Pandas, Matplotlib, Scikit-learn, Joblib, MediaPipe, OpenCV</div><div><b>Tools</b><br>Google Sheets, Telegram, Slack/email alerts, Vercel, Canva</div><div><b>Cybersecurity</b><br>Nmap, SQLmap, Burp Suite, Wireshark</div></div>
+</section>
+
+<section id="projects">
+<p class="depth">1,000 m · Mid-depth</p><h2>Projects and technical breakdowns</h2>
+<article><h3>LeadFlow v2: lead intelligence platform</h3><p><b>Stack:</b> Next.js 15, React 19, TypeScript, Supabase, PostgreSQL, n8n, Vercel</p><ol class="flow"><li>Capture</li><li>Enrich</li><li>Score 0–100</li><li>Route</li><li>Alert</li></ol><ul><li>Lead capture, enrichment, configurable 0–100 scoring, qualification, routing and sales alerts.</li><li>Searchable dashboard with metrics and Supabase Realtime updates.</li><li>n8n enrichment and Slack/email alerts, webhook validation, authentication, protected routes and Row Level Security.</li></ul><p><a href="https://github.com/Dev200607/leadflow-v2" target="_blank" rel="noopener">View code on GitHub</a></p></article>
+<article><h3>AI Email &amp; Workflow Automation System</h3><p><b>Stack:</b> Python, n8n/Make, LLM API, Google Sheets (client-ready demo)</p><ol class="flow"><li>Email</li><li>Classify</li><li>Extract</li><li>Draft</li><li>Human review</li></ol><ul><li>Classifies email intent, extracts details and drafts context-aware replies, with JSON schemas for consistent output.</li><li>Logging, urgent-case alerts, error handling and human review before sending.</li><li>Setup guide and walkthrough for adapting it to client workflows.</li></ul></article>
+<article><h3>Student Monitoring &amp; Attention Detection</h3><p><b>Stack:</b> MediaPipe, OpenCV (48-hour national hackathon)</p><ol class="flow"><li>Video</li><li>Face detection</li><li>Head pose and eyes</li><li>Alerts</li><li>Attention map</li></ol><ul><li>Face detection, head-pose estimation, eye tracking, sleep alerts and attention mapping.</li><li>Processed Kaggle and GitHub test datasets and debugged backend issues with prompt-driven workflows.</li></ul></article>
+</section>
+
+<section id="experience">
+<p class="depth">4,000 m · Deep ocean</p><h2>Experience and achievements</h2>
+<h3>Hackathon: Code Srijan (national)</h3><p>Worked in a team of four to design, build and pitch an AI-powered EdTech solution in 48 hours.</p>
+<h3>Leadership: School Captain</h3><p>Kendriya Vidyalaya, 2023–2024. Coordinated student operations and school-wide events.</p>
+<h3>Certification: Cybersecurity Essentials &amp; Ethical Hacking</h3><p>Internshala, 2025. Practiced penetration-testing methods, network security and web vulnerability assessment basics.</p>
+</section>
+
+<section id="floor">
+<p class="depth">6,000 m · Ocean floor</p><h2>Contact and links</h2>
+<p>I’m looking for chances to build practical AI and automation solutions.</p>
+<p>Email: <a href="mailto:Keshavdevsingh7@gmail.com">Keshavdevsingh7@gmail.com</a><br>Phone: <a href="tel:+919678495556">+91 9678495556</a></p>
+<p><a href="https://github.com/Dev200607" target="_blank" rel="noopener">GitHub</a> · <a href="https://linkedin.com/in/keshav-dev-singh-5066aa315" target="_blank" rel="noopener">LinkedIn</a> · <a href="resume.pdf" target="_blank" rel="noopener">Résumé</a></p>
+</section>
+<div id="clam">
+<svg id="sand" viewBox="0 0 1000 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#e8cf8e" d="M0 45Q120 15 260 38T520 32T780 42T1000 28V110H0Z"/><g fill="#c9ad6c"><circle cx="90" cy="70" r="4"/><circle cx="310" cy="85" r="3"/><circle cx="700" cy="68" r="5"/><circle cx="905" cy="88" r="3"/></g></svg>
+<p>Tap the shell to find my pearls</p>
+<button id="shell" aria-expanded="false" aria-label="Open the seashell"><span class="lid"><svg viewBox="0 0 300 115" aria-hidden="true"><g stroke="#a8456a" stroke-width="4" stroke-linejoin="round"><g><path fill="#ff9fb8" d="M10 100 Q8 70 35 58 Q35 28 72 30 Q85 5 115 14 Q132 -4 150 6 Q168 -4 185 14 Q215 5 228 30 Q265 28 265 58 Q292 70 290 100 Q220 118 150 112 Q80 118 10 100Z"/><path d="M150 108 L30 62"/><path d="M150 108 L62 28"/><path d="M150 108 L105 12"/><path d="M150 108 L150 6"/><path d="M150 108 L195 12"/><path d="M150 108 L238 28"/><path d="M150 108 L270 62"/></g></g></svg></span><span class="bowl"><svg viewBox="0 0 300 115" aria-hidden="true"><g stroke="#a8456a" stroke-width="4" stroke-linejoin="round"><g transform="translate(0 115) scale(1 -1)"><path fill="#ff9fb8" d="M10 100 Q8 70 35 58 Q35 28 72 30 Q85 5 115 14 Q132 -4 150 6 Q168 -4 185 14 Q215 5 228 30 Q265 28 265 58 Q292 70 290 100 Q220 118 150 112 Q80 118 10 100Z"/><path d="M150 108 L30 62"/><path d="M150 108 L62 28"/><path d="M150 108 L105 12"/><path d="M150 108 L150 6"/><path d="M150 108 L195 12"/><path d="M150 108 L238 28"/><path d="M150 108 L270 62"/></g></g></svg></span></button>
+<nav id="pearls"><a href="resume.pdf" target="_blank" rel="noopener">Resume</a><a href="https://linkedin.com/in/keshav-dev-singh-5066aa315" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Dev200607" target="_blank" rel="noopener">GitHub</a><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=Keshavdevsingh7@gmail.com" target="_blank" rel="noopener">Email</a></nav>
+</div>
+</main>
+
+<button id="bluby" aria-label="Chat with Bluby about Keshav"><span>Click me to know about Keshav</span><canvas id="blubyc" aria-hidden="true"></canvas></button>
+<div id="chat" role="dialog" aria-label="Chat with Bluby" hidden>
+<div style="display:flex;justify-content:space-between;align-items:center"><strong>Bluby</strong><button id="shut">Close</button></div>
+<div id="log" aria-live="polite"><p>Blub! Ask me anything about Keshav.</p></div>
+<div><button data-q="What does he do?">What does he do?</button> <button data-q="What are his best projects?">Best projects</button> <button data-q="What are his skills?">His skills</button></div>
+<form id="ask"><input id="q" aria-label="Your question" placeholder="Type a question" maxlength="300" autocomplete="off"><button>Ask</button></form>
+</div>
+<script>
+(() => {
+  const el = id => document.getElementById(id), past = [];
+  const saved = {
+    'What does he do?': 'Keshav is a B.Tech Computer Science student at Jaypee University of Engineering and Technology, focused on AI automation, prompt engineering and AI-powered software prototypes.',
+    'What are his best projects?': '1. LeadFlow v2, a lead intelligence platform (Next.js, Supabase, n8n).\n2. An AI email and workflow automation system.\n3. Student attention detection with MediaPipe and OpenCV.',
+    'What are his skills?': 'Python, C, SQL, JavaScript and TypeScript; React and Next.js; prompt engineering, n8n and LLM APIs; PostgreSQL, Supabase and Flask; data science and cybersecurity tools.'
+  };
+  const say = (text, me) => { const p = document.createElement('p'); if (me) p.className = 'me'; p.textContent = text; el('log').append(p); el('log').scrollTop = el('log').scrollHeight; return p; };
+  let busy = false;
+  async function ask(q) {
+    if (busy || !q) return;
+    busy = true; say(q, true); const out = say('Blub... thinking');
+    try {
+      const res = await fetch('/api/chat', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({question: q, history: past.slice(-6)})});
+      const data = await res.json();
+      if (!res.ok || !data.answer) throw 0;
+      out.textContent = data.answer;
+      past.push({role: 'user', text: q}, {role: 'model', text: data.answer});
+    } catch {
+      out.textContent = saved[q] ? saved[q] + '\n\n(Saved answer)' : 'Live chat is unavailable right now. Try one of the buttons, or email Keshavdevsingh7@gmail.com.';
+    }
+    busy = false;
+  }
+  const toggle = open => { el('chat').hidden = !open; el('bluby').hidden = open; (open ? el('q') : el('bluby')).focus(); };
+  el('bluby').onclick = () => toggle(true);
+  el('shut').onclick = () => toggle(false);
+  el('chat').querySelectorAll('[data-q]').forEach(b => b.onclick = () => ask(b.dataset.q));
+  el('ask').onsubmit = e => { e.preventDefault(); ask(el('q').value.trim()); el('q').value = ''; };
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const EMAIL = "Keshavdevsingh7@gmail.com";
+const $ = s => document.querySelector(s);
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Bubble storm */
+const sc = $('#storm'), g = sc.getContext('2d');
+let busy = false;
+function storm(action) {
+  if (busy) return;
+  if (still) return action();
+  busy = true;
+  const W = sc.width = innerWidth, H = sc.height = innerHeight;
+  const bs = Array.from({length: 420}, () => ({x: Math.random()*W, y: Math.random()*H, r: 14+Math.random()*48, w: Math.random()*6}));
+  const start = performance.now();
+  let done = false;
+  (function frame(now) {
+    const t = Math.max(0, (now-start)/1700);
+    g.clearRect(0,0,W,H);
+    if (t >= 1) { busy = false; return; }
+    g.fillStyle = `rgba(150,225,255,${Math.sin(Math.PI*t)})`;
+    g.fillRect(0,0,W,H);
+    for (const b of bs) {
+      const y = b.y + (0.5-t)*H*2.6, x = b.x + Math.sin(t*25+b.w)*14;
+      g.beginPath(); g.arc(x,y,b.r,0,7);
+      g.fillStyle = 'rgba(220,248,255,.8)'; g.fill();
+      g.lineWidth = 3; g.strokeStyle = '#fff'; g.stroke();
+      g.beginPath(); g.arc(x-b.r*.35,y-b.r*.35,b.r*.18,0,7);
+      g.fillStyle = '#fff'; g.fill();
+    }
+    if (t > .5 && !done) { done = true; action(); }
+    requestAnimationFrame(frame);
+  })(start);
+}
+
+/* Buttons */
+let deep = false;
+const dive = () => Math.min(1, Math.max(0, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)));
+function tint() {
+  const d = dive(), stops = [[143,220,255],[14,94,143],[4,24,45]];
+  const k = d < .4 ? 0 : 1, f = k ? (d-.4)/.6 : d/.4;
+  document.body.style.backgroundColor = `rgb(${stops[k].map((v,i) => Math.round(v+(stops[k+1][i]-v)*f))})`;
+  deep = d > .3;
+  document.body.classList.toggle('deep', deep);
+}
+addEventListener('scroll', tint, {passive: true}); addEventListener('resize', tint); tint();
+document.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || b.closest('#bluby, #chat')) return;
+  if (b.id === 'shell') {
+    const open = $('#clam').classList.toggle('open');
+    b.setAttribute('aria-expanded', open);
+    b.setAttribute('aria-label', open ? 'Close the seashell' : 'Open the seashell');
+    return;
+  }
+  storm(() => {
+    if (b.dataset.go) document.getElementById(b.dataset.go).scrollIntoView({behavior: 'instant'});
+    if (b.dataset.more) {
+      const open = document.getElementById(b.dataset.more).classList.toggle('open');
+      b.textContent = open ? 'Hide details' : 'Show details';
+    }
+  });
+});
+/* 3D world */
+if (window.THREE) {
+const T = THREE, r = new T.WebGLRenderer({canvas: $('#scene'), antialias: true, alpha: true});
+const scene = new T.Scene(), cam = new T.PerspectiveCamera(50, 1, .1, 100);
+const top = new T.Group(), sea = new T.Group();
+scene.add(top, sea, new T.HemisphereLight(0xffffff, 0x336688, 1));
+const sun = new T.DirectionalLight(0xffffff, .5); sun.position.set(3,6,5); scene.add(sun);
+const mat = c => new T.MeshStandardMaterial({color: c, flatShading: true});
+function add(parent, geo, color, x=0, y=0, z=0, sx=1, sy=sx, sz=sx) {
+  const m = new T.Mesh(geo, typeof color === 'number' ? mat(color) : color);
+  m.position.set(x,y,z); m.scale.set(sx,sy,sz); parent.add(m); return m;
+}
+const ball = new T.SphereGeometry(1,18,14), cone = new T.ConeGeometry(1,1,12), tube = new T.CylinderGeometry(1,1,1,16);
+const eyes = (p,x,y,z) => [-1,1].forEach(s => { add(p,ball,0xffffff,x+s*.14,y,z,.12); add(p,ball,0x111111,x+s*.14,y,z+.11,.06); });
+
+// Surface: sun and moving water
+const water = add(top, new T.PlaneGeometry(60,30,60,30), 0x1596d1, 0, -1.6, -5);
+water.rotation.x = -Math.PI/2;
+
+// Turtle buddy
+function turtle(p) {
+  const t = new T.Group(), skinG = 0x8fd46a, shellG = 0x2f7d4f, plate = 0x55a860;
+  const soft = c => new T.MeshStandardMaterial({color: c, roughness: .65});
+  add(t,new T.SphereGeometry(1,28,14,0,Math.PI*2,0,Math.PI/2),soft(shellG),0,0,0,.8,.55,.65);
+  [[0,0],[.45,0],[-.45,0],[.23,.36],[-.23,.36],[.23,-.36],[-.23,-.36]].forEach(([x,z]) => {
+    const y = .55*Math.sqrt(1-(x/.8)**2-(z/.65)**2);
+    add(t,new T.CylinderGeometry(.15,.19,.07,6),soft(plate),x,y,z).quaternion.setFromUnitVectors(
+      new T.Vector3(0,1,0), new T.Vector3(x/.64,y/.3025,z/.4225).normalize());
+  });
+  add(t,new T.TorusGeometry(1,.09,10,40),soft(0xd9c56b),0,0,0,.8,.65,.8).rotation.x = Math.PI/2;
+  add(t,ball,soft(0xf2e3a0),0,-.04,0,.74,.2,.59);
+  add(t,ball,soft(skinG),.82,.08,0,.28,.18,.18);
+  add(t,ball,soft(skinG),1.08,.24,0,.33,.3,.29);
+  [-1,1].forEach(s => {
+    add(t,ball,soft(0xffffff),1.28,.34,s*.17,.11);
+    add(t,ball,soft(0x10222c),1.36,.35,s*.19,.065);
+    add(t,ball,new T.MeshBasicMaterial({color: 0xffffff}),1.41,.38,s*.19,.022);
+    add(t,ball,soft(0xff9a8a),1.32,.17,s*.21,.06,.045,.05);
+  });
+  add(t,cone,soft(skinG),-.92,0,0,.1,.3,.1).rotation.z = Math.PI/2;
+  t.userData.fins = [];
+  [[.45,1,.46,-.5],[.45,-1,.46,.5],[-.5,1,.3,.6],[-.5,-1,.3,-.6]].forEach(([x,s,len,turn]) => {
+    const fin = new T.Group(); fin.position.set(x,-.03,s*.5); fin.rotation.y = turn; t.add(fin);
+    add(fin,ball,soft(skinG),0,0,s*len*.7,.19,.065,len);
+    t.userData.fins.push({fin, s});
+  });
+  p.add(t); return t;
+}
+const t1 = turtle(top), t2 = turtle(sea);
+
+// Seabed and coral shell cottage
+add(sea, new T.BoxGeometry(60,1,30), 0xe8cf8e, 0, -3.7, -5);
+const home = new T.Group(); home.position.set(0,-2.2,-1); sea.add(home);
+add(home,tube,0xff8f8f,0,0,0,1.2,2,1.2);
+add(home,cone,0x8e5bd9,0,1.7,0,1.6,1.5,1.6);
+add(home,ball,0xfff1c9,0,2.6,0,.25);
+add(home,new T.BoxGeometry(.6,1,.1),0x7a4a2a,0,-.5,1.2);
+[-.65,.65].forEach(x => { add(home,ball,0xfff1c9,x,.35,1.02,.3,.3,.1); add(home,ball,0x5fd0ff,x,.35,1.11,.2,.2,.08); });
+
+const weeds = [];
+for (let i=0;i<22;i++) {
+  const x = (i%2?1:-1)*(1.8+Math.random()*5), h = 1+Math.random()*2;
+  weeds.push(add(sea,cone,i%3?0x2fa866:0xff6f61,x,-3.2+h/2,-Math.random()*6,.18,h,.18));
+}
+function scales(c1,c2) {
+  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128;
+  const x = cv.getContext('2d'), gr = x.createLinearGradient(0,0,0,128);
+  gr.addColorStop(0,c1); gr.addColorStop(.55,c2); gr.addColorStop(1,'#fff6e0');
+  x.fillStyle = gr; x.fillRect(0,0,256,128);
+  x.strokeStyle = 'rgba(255,255,255,.45)'; x.lineWidth = 2;
+  for (let j=0;j<12;j++) for (let i=0;i<24;i++) { x.beginPath(); x.arc(i*12+(j%2)*6,j*11,7,-1.3,1.3); x.stroke(); }
+  return new T.CanvasTexture(cv);
+}
+function halo(color) {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+  const x = cv.getContext('2d'), gr = x.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,color); gr.addColorStop(1,'rgba(0,0,0,0)');
+  x.fillStyle = gr; x.fillRect(0,0,64,64);
+  return new T.Sprite(new T.SpriteMaterial({map: new T.CanvasTexture(cv), transparent: true, opacity: .55, blending: T.AdditiveBlending, depthWrite: false}));
+}
+const looks = [['#d93a00','#ffad1f'],['#7a1fa2','#ff5c9d'],['#0077b6','#48f0d0'],['#c98a00','#ffef5a']].map(([c1,c2]) => {
+  const map = scales(c1,c2);
+  return {c2, skin: new T.MeshStandardMaterial({map, bumpMap: map, bumpScale: .03, metalness: .35, roughness: .3, emissive: new T.Color(c2), emissiveIntensity: .22}),
+    fin: new T.MeshStandardMaterial({color: c2, emissive: c2, emissiveIntensity: .5, transparent: true, opacity: .85, side: T.DoubleSide, roughness: .4})};
+});
+const smooth = new T.SphereGeometry(1,32,24);
+const fish = Array.from({length: 14}, (_,i) => {
+  const f = new T.Group(), k = looks[i%4];
+  add(f,smooth,k.skin,0,0,0,.5,.3,.2);
+  const tail = new T.Group(); tail.position.x = -.45; f.add(tail);
+  [1,-1].forEach(u => add(tail,cone,k.fin,-.2,u*.14,0,.12,.5,.03).rotation.z = u > 0 ? 1 : 2.14);
+  add(f,cone,k.fin,-.05,.33,0,.2,.26,.03).rotation.z = .5;
+  [1,-1].forEach(u => add(f,cone,k.fin,.02,-.12,u*.21,.08,.26,.02).rotation.z = 2.3);
+  eyes(f,.28,.07,.14);
+  const h = halo(k.c2); h.scale.set(1.8,1.2,1); f.add(h);
+  f.scale.setScalar(.6+Math.random()*.5);
+  f.userData = {tail, x: Math.random()*16, y: -1.5+Math.random()*4.5, v: (.6+Math.random())*(i%2?1:-1)};
+  f.position.z = -3+Math.random()*4;
+  if (f.userData.v < 0) f.rotation.y = Math.PI;
+  sea.add(f); return f;
+});
+
+// Sun glow and clouds for the surface
+const sunny = new T.Group(); top.add(sunny);
+add(sunny,smooth,new T.MeshBasicMaterial({color: 0xffd21f}),0,0,0,.75);
+['rgba(255,230,90,1)','rgba(255,170,40,.7)'].forEach((c,i) => { const h = halo(c); h.scale.setScalar(3+i*2); sunny.add(h); });
+const white = new T.MeshStandardMaterial({color: 0xffffff, emissive: 0x8899aa, emissiveIntensity: .55, roughness: 1});
+const clouds = Array.from({length: 5}, (_,i) => {
+  const c = new T.Group();
+  [[0,0,.6],[.6,-.1,.45],[-.6,-.1,.45],[.2,.3,.45],[-.25,.2,.4]].forEach(([x,y,z]) => add(c,smooth,white,x,y,0,z));
+  c.position.set(i*4-8, 2+(i%3)*.8, -6); top.add(c); return c;
+});
+
+// Hair: one sculpted shell with a side part, swept fringe and tapered sides
+function hairData(U=160,V=48) {
+  const pos = [], idx = [], R = Math.PI/180;
+  const line = [[0,37],[35,35],[55,27],[70,0],[82,14],[110,2],[140,-22],[180,-30]];
+  const g = (x,w) => Math.exp(-x*x/(w*w)), ease = x => x*x*(3-2*x);
+  for (let i=0;i<=U;i++) {
+    const d = -180 + 360*i/U, a = Math.abs(d);
+    let n = 1; while (line[n][0] < a) n++;
+    const [a0,e0] = line[n-1], [a1,e1] = line[n];
+    const edge = e0 + (e1-e0)*ease((a-a0)/(a1-a0)) - 8*g(d-22,22);
+    for (let j=0;j<=V;j++) {
+      const t = j/V, e = (90 - t*(90-edge))*R, f = d*R;
+      const taper = Math.sqrt(Math.min(1,(1-t)/.22));
+      const thick = .06 + .12*Math.max(0,Math.sin(e)) + .11*g(d-15,55)*g(t-.72,.28)
+        - .09*g(d+38,6)*Math.min(1,t*3) + .011*Math.sin(d*.33 + t*11) + .006*Math.sin(d*.8 - t*5);
+      const k = 1.02 + Math.max(0,thick)*taper;
+      pos.push(.8*k*Math.cos(e)*Math.sin(f), .2+.9*k*Math.sin(e), .72*k*Math.cos(e)*Math.cos(f));
+    }
+  }
+  for (let i=0;i<U;i++) for (let j=0;j<V;j++) {
+    const q = i*(V+1)+j, w = q+V+1;
+    idx.push(q,q+1,w, w,q+1,w+1);
+  }
+  return {pos, idx};
+}
+
+// Original mascot guy on the name plate
+const gr2 = new T.WebGLRenderer({canvas: $('#guy'), antialias: true, alpha: true});
+gr2.setPixelRatio(Math.min(devicePixelRatio,2)); gr2.setSize(130,150,false);
+const gs = new T.Scene(), gc = new T.PerspectiveCamera(30,130/150,.1,50); gc.position.set(0,0,7.2);
+const key = new T.DirectionalLight(0xffffff,.8); key.position.set(3,3,4);
+const rim = new T.DirectionalLight(0x35d8ff,.9); rim.position.set(-4,1,-1);
+gs.add(new T.HemisphereLight(0xffffff,0x443355,.6), key, rim);
+const guy = new T.Group(); gs.add(guy);
+const std = (c,o={}) => new T.MeshStandardMaterial({color: c, roughness: .55, ...o});
+const skin = std(0xe8ae85), hair = std(0x2a1a12,{roughness: .45, metalness: .15}), hoodie = std(0x252b45), neon = std(0x35f0ff,{emissive: 0x20d8ff, emissiveIntensity: 1});
+add(guy,new T.CylinderGeometry(.85,1.2,.9,24),hoodie,0,-1.35,0);
+add(guy,tube,skin,0,-.75,0,.36,.45,.36);
+add(guy,smooth,skin,0,.2,0,.8,.9,.72);
+add(guy,new T.CylinderGeometry(.77,.45,.55,8),skin,0,-.3,.04,1,1,.86);
+const hd = hairData(), hg = new T.BufferGeometry();
+hg.setAttribute('position', new T.Float32BufferAttribute(hd.pos,3)); hg.setIndex(hd.idx); hg.computeVertexNormals();
+hair.side = T.DoubleSide;
+add(guy,hg,hair);
+[-1,1].forEach(k => {
+  add(guy,smooth,std(0xffffff),k*.3,.18,.66,.15,.09,.07);
+  add(guy,smooth,std(0x2a6f97),k*.3,.17,.73,.06);
+});
+add(guy,new T.BoxGeometry(.36,.09,.1),hair,-.3,.34,.72).rotation.z = -.12;
+const brow = add(guy,new T.BoxGeometry(.36,.09,.1),hair,.3,.42,.72); brow.rotation.z = .25;
+add(guy,cone,skin,0,-.02,.76,.1,.3,.12);
+add(guy,new T.TorusGeometry(.22,.035,8,20,2.4),std(0x7a2e2e),.05,-.2,.7,1).rotation.z = 3.9;
+add(guy,smooth,neon,.82,.12,.05,.09,.16,.09);
+add(guy,new T.BoxGeometry(.4,.62,.06),std(0x10131f),.8,-1.05,.95).rotation.z = -.2;
+add(guy,new T.PlaneGeometry(.32,.5),neon,.81,-1.05,.99).rotation.z = -.2;
+add(guy,smooth,skin,.82,-1.35,.95,.22,.17,.17);
+const shine = halo('rgba(53,240,255,.9)'); shine.position.set(.85,.1,.2); shine.scale.setScalar(.7); guy.add(shine);
+
+const glass = new T.MeshBasicMaterial({color: 0xffffff, transparent: true, opacity: .4});
+const bubbles = Array.from({length: 70}, () => add(sea,ball,glass,Math.random()*14-7,Math.random()*9-3,Math.random()*5-3,.03+Math.random()*.07));
+const jelly = new T.Group(); sea.add(jelly);
+add(jelly,ball,0xff9ad5,0,0,0,.55,.4,.55); eyes(jelly,0,0,.52);
+for (let i=0;i<5;i++) add(jelly,tube,0xff9ad5,-.3+i*.15,-.6,0,.03,.8,.03);
+
+// Pip the pufferfish mascot
+const pip = new T.Group();
+const br = new T.WebGLRenderer({canvas: $('#blubyc'), antialias: true, alpha: true});
+br.setPixelRatio(Math.min(devicePixelRatio,2)); br.setSize(130,130,false);
+const bs = new T.Scene(), bc = new T.PerspectiveCamera(30,1,.1,50); bc.position.set(0,0,5.4);
+const bl = new T.DirectionalLight(0xffffff,.7); bl.position.set(2,3,4);
+bs.add(new T.HemisphereLight(0xffffff,0x336688,.9), bl, pip);
+add(pip,ball,0xff5c8a,.1,-.2,.86,.09,.14,.05);
+const prop = new T.Group(); prop.position.set(0,1.12,0); pip.add(prop);
+add(pip,tube,0x10324a,0,.95,0,.03,.3,.03);
+add(prop,ball,0xffe14d,.22,0,0,.22,.03,.08);
+add(prop,ball,0xff5c8a,-.22,0,0,.22,.03,.08);
+const teal = 0x2fc4b2, coral = 0xff7a6b, purple = 0x7b55d6;
+add(pip,ball,teal,0,0,0,.8);
+add(pip,ball,0xe4fff6,0,-.25,.22,.62,.5,.62);
+[-1,1].forEach(k => {
+  add(pip,ball,0xffffff,k*.26,k<0?.24:.18,.7,k<0?.27:.17);
+  add(pip,ball,0x10324a,k*.17,k<0?.17:.23,k<0?.95:.86,.08);
+  add(pip,ball,purple,k*.83,.12,0,.14,.25,.22);
+  add(pip,ball,coral,k*.55,-.42,.62,.2,.11,.12);
+});
+add(pip,new T.TorusGeometry(.84,.06,8,30,Math.PI),purple,0,.08,0,1);
+add(pip,new T.TorusGeometry(.14,.025,6,14,Math.PI),0x10324a,0,-.05,.8,1).rotation.z = Math.PI;
+[[-.5,.65],[0,.8],[.5,.65]].forEach(([x,y]) => add(pip,cone,teal,x*1.1,y-.05,-.25,.09,.25,.09).rotation.z = -x*.9);
+add(pip,cone,coral,0,0,-.95,.35,.45,.08).rotation.x = Math.PI/2;
+add(pip,new T.BoxGeometry(.62,.4,.05),0xd8e2ea,0,-.52,.98);
+add(pip,new T.BoxGeometry(.74,.05,.26),0xaebdca,0,-.74,1.04);
+
+// Camera drifts with the pointer for depth
+let mx = 0, my = 0;
+addEventListener('pointermove', e => { mx = e.clientX/innerWidth-.5; my = e.clientY/innerHeight-.5; });
+
+[[jelly,'rgba(255,120,210,.9)',2.2],[pip,'rgba(80,240,220,.6)',2.6]].forEach(([o,c,size]) => {
+  const h = halo(c); h.scale.setScalar(size); h.material.opacity = .35; o.add(h);
+});
+const DEPTH = 14;
+sea.position.y = -DEPTH; water.material.side = T.DoubleSide;
+let depth = dive();
+let turtleX = 0;
+function resize() {
+  r.setPixelRatio(Math.min(devicePixelRatio,2)); r.setSize(innerWidth,innerHeight,false);
+  cam.aspect = innerWidth/innerHeight;
+  cam.position.z = cam.aspect < 1 ? 15 : 11;
+  cam.updateProjectionMatrix();
+  const half = Math.tan(25*Math.PI/180)*(cam.position.z+5)*cam.aspect;
+  sunny.position.set(-half*.75, 2.6, -5);
+  turtleX = cam.aspect < 1 ? 0 : Math.tan(25*Math.PI/180)*(cam.position.z-1)*cam.aspect*.72;
+}
+addEventListener('resize', resize); resize();
+r.setAnimationLoop(ms => {
+  const t = still ? 0 : ms/1000;
+  const p = water.geometry.attributes.position;
+  for (let i=0;i<p.count;i++) p.setZ(i, Math.sin(p.getX(i)*.8+t*2)*.22 + Math.cos(p.getY(i)+t*1.4)*.18);
+  p.needsUpdate = true; water.geometry.computeVertexNormals();
+  t1.position.set(turtleX, -1.05+Math.sin(t*2)*.15, 1); t1.scale.setScalar(1.25);
+  t1.rotation.set(0, Math.PI+.7+Math.sin(t*.5)*.15, Math.sin(t*2)*.05);
+  [t1,t2].forEach(o => o.userData.fins.forEach(({fin,s}) => fin.rotation.x = s*Math.sin(t*3)*.3));
+  t2.position.set(Math.sin(t*.3)*4, 1+Math.sin(t)*.3, -2);
+  t2.rotation.y = Math.cos(t*.3) > 0 ? 0 : Math.PI;
+  pip.position.set(0, -.15+Math.sin(t*1.6)*.08, 0);
+  pip.rotation.y = Math.sin(t*.8)*.35;
+  pip.rotation.z = Math.sin(t*2.3)*.18;
+  prop.rotation.y = t*12;
+  pip.scale.setScalar(1 + Math.max(0, Math.sin(t*1.4)-.85)*.6);
+  br.render(bs,bc);
+  jelly.position.set(-2.4, 1.5+Math.sin(t*1.3)*.7, 0);
+  fish.forEach(f => { const u = f.userData; f.position.x = (((u.x+t*u.v)%16)+16)%16-8; f.position.y = u.y+Math.sin(t*2+u.x)*.15; });
+  weeds.forEach((w,i) => w.rotation.z = Math.sin(t*1.5+i)*.15);
+  if (!still) bubbles.forEach(b => { b.position.y += .012; if (b.position.y > 6) b.position.y = -3; });
+  fish.forEach(f => f.userData.tail.rotation.y = Math.sin(t*9+f.userData.x)*.45);
+  clouds.forEach((c,i) => c.position.x = ((i*4+t*.35)%20)-10);
+  guy.rotation.y = Math.sin(t*.9)*.35; guy.rotation.z = Math.sin(t*1.7)*.07;
+  brow.position.y = .42 + Math.max(0,Math.sin(t*3))*.1;
+  gr2.render(gs,gc);
+  depth = still ? dive() : depth + (dive()-depth)*.06;
+  if (!still) cam.position.x += (mx*2-cam.position.x)*.04;
+  cam.position.y = 1 - depth*DEPTH - (still ? 0 : my);
+  cam.lookAt(0, -depth*DEPTH, 0);
+  r.render(scene,cam);
+});
+}
+</script>
+</body>
+</html>
